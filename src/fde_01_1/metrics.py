@@ -19,10 +19,11 @@ def compute_precision_recall(
 
 
 def f1_score(precision: float, recall: float) -> float:
-    """Compute harmonic mean (F1) of precision and recall."""
-    if precision < 0.0 or recall < 0.0:
-        raise ValueError("Precision and recall must be non-negative")
-    denominator = precision + recall
-    if denominator == 0.0:
+    """Compute harmonic mean (F1) of precision and recall in [0.0, 1.0]."""
+    if precision < 0.0 or precision > 1.0:
+        raise ValueError("Precision must be between 0 and 1")
+    if recall < 0.0 or recall > 1.0:
+        raise ValueError("Recall must be between 0 and 1")
+    if precision + recall == 0.0:
         return 0.0
-    return 2.0 * (precision * recall) / denominator
+    return 2.0 * (precision * recall) / (precision + recall)
